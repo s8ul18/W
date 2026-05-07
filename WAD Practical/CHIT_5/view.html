@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+       <link rel="stylesheet" href="style.css">
+
+  <title>Users</title>
+
+  <script>
+
+    function showData() {
+
+      var users = JSON.parse(localStorage.getItem("users")) || [];
+
+      var data = "";
+
+      for(var i=0; i<users.length; i++) {
+
+        data += users[i].name + " - " + users[i].email + "<br>";
+      }
+
+      document.getElementById("result").innerHTML = data;
+    }
+
+  </script>
+</head>
+
+<body onload="showData()">
+
+  <h2>Registered Users</h2>
+
+  <p id="result"></p>
+
+</body>
+</html>

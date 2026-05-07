@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration</title>
+ <link rel="stylesheet" href="style.css">
+  <script>
+    function saveData() {
+
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+
+      var user = {
+        name: name,
+        email: email
+      };
+
+      var users = JSON.parse(localStorage.getItem("users")) || [];
+
+      users.push(user);
+
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // AJAX POST
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "view.html", true);
+      xhr.send();
+
+      window.location = "view.html";
+    }
+  </script>
+</head>
+
+<body>
+
+  <h2>User Registration</h2>
+
+  <input type="text" id="name" placeholder="Name"><br><br>
+
+  <input type="email" id="email" placeholder="Email"><br><br>
+
+  <button onclick="saveData()">Submit</button>
+
+</body>
+</html>

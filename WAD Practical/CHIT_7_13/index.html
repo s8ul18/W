@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Login</title>
+<link rel="stylesheet" href="style.css">
+  <script>
+
+    function validate() {
+
+      var u = document.getElementById("user").value;
+      var p = document.getElementById("pass").value;
+
+      if(u.length < 8){
+        alert("Username must be 8 characters");
+        return false;
+      }
+
+      if(p.length < 8){
+        alert("Password must be 8 characters");
+        return false;
+      }
+
+      if(!/[A-Z]/.test(u)){
+        alert("Username needs Capital Letter");
+        return false;
+      }
+
+      if(!/[a-z]/.test(u)){
+        alert("Username needs Small Letter");
+        return false;
+      }
+
+      if(!/[0-9]/.test(u)){
+        alert("Username needs Number");
+        return false;
+      }
+
+      if(!/[^A-Za-z0-9]/.test(u)){
+        alert("Username needs Special Character");
+        return false;
+      }
+
+      if(!/[A-Z]/.test(p)){
+        alert("Password needs Capital Letter");
+        return false;
+      }
+
+      if(!/[^A-Za-z0-9]/.test(p)){
+        alert("Password needs Special Character");
+        return false;
+      }
+
+      alert("Login Successful");
+
+      return true;
+    }
+
+  </script>
+</head>
+
+<body>
+
+<form onsubmit="return validate()">
+
+  <h2>Login</h2>
+
+  <input type="text" id="user" placeholder="Username"><br><br>
+
+  <input type="password" id="pass" placeholder="Password"><br><br>
+
+  <input type="submit" value="Login">
+
+</form>
+
+</body>
+</html>
